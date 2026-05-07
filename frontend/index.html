@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desk Booking Display</title>
+  <style>
+    body { margin: 0; background: #1a1a2e; display: flex; flex-direction: column; align-items: center; font-family: sans-serif; color: #eee; }
+    h1 { margin: 24px 0 8px; font-size: 1.4rem; letter-spacing: 0.05em; }
+    #last-updated { font-size: 0.8rem; color: #888; margin-bottom: 24px; }
+    #legend { display: flex; gap: 24px; margin-bottom: 20px; font-size: 0.85rem; }
+    .legend-dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+    #floor-map { width: 900px; max-width: 98vw; }
+    .desk { cursor: default; transition: fill 0.4s ease; }
+    .desk.free { fill: #22c55e; }
+    .desk.booked { fill: #ef4444; }
+    .desk.unknown { fill: #555; }
+    .desk-label { font-size: 11px; fill: #fff; pointer-events: none; text-anchor: middle; dominant-baseline: central; }
+  </style>
+</head>
+<body>
+  <h1>Office Floor — Desk Availability</h1>
+  <div id="last-updated">Connecting...</div>
+
+  <div id="legend">
+    <span><span class="legend-dot" style="background:#22c55e"></span>Free</span>
+    <span><span class="legend-dot" style="background:#ef4444"></span>Booked</span>
+    <span><span class="legend-dot" style="background:#555"></span>Unknown</span>
+  </div>
+
+  <!--
+    Floor map SVG — add or adjust desk rects to match your office layout.
+    Each rect must have:  class="desk unknown"  data-desk-id="<id matching scraper>"
+  -->
+  <svg id="floor-map" viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg">
+    <!-- Room outline -->
+    <rect x="10" y="10" width="880" height="480" rx="8" fill="#16213e" stroke="#334155" stroke-width="2"/>
+
+    <!-- Row A -->
+    <g id="row-a">
+      <rect class="desk unknown" data-desk-id="A1" x="60"  y="60" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="100" y="85">A1</text>
+      <rect class="desk unknown" data-desk-id="A2" x="160" y="60" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="200" y="85">A2</text>
+      <rect class="desk unknown" data-desk-id="A3" x="260" y="60" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="300" y="85">A3</text>
+      <rect class="desk unknown" data-desk-id="A4" x="360" y="60" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="400" y="85">A4</text>
+      <rect class="desk unknown" data-desk-id="A5" x="460" y="60" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="500" y="85">A5</text>
+      <rect class="desk unknown" data-desk-id="A6" x="560" y="60" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="600" y="85">A6</text>
+      <rect class="desk unknown" data-desk-id="A7" x="660" y="60" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="700" y="85">A7</text>
+      <rect class="desk unknown" data-desk-id="A8" x="760" y="60" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="800" y="85">A8</text>
+    </g>
+
+    <!-- Row B -->
+    <g id="row-b">
+      <rect class="desk unknown" data-desk-id="B1" x="60"  y="160" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="100" y="185">B1</text>
+      <rect class="desk unknown" data-desk-id="B2" x="160" y="160" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="200" y="185">B2</text>
+      <rect class="desk unknown" data-desk-id="B3" x="260" y="160" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="300" y="185">B3</text>
+      <rect class="desk unknown" data-desk-id="B4" x="360" y="160" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="400" y="185">B4</text>
+      <rect class="desk unknown" data-desk-id="B5" x="460" y="160" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="500" y="185">B5</text>
+      <rect class="desk unknown" data-desk-id="B6" x="560" y="160" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="600" y="185">B6</text>
+      <rect class="desk unknown" data-desk-id="B7" x="660" y="160" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="700" y="185">B7</text>
+      <rect class="desk unknown" data-desk-id="B8" x="760" y="160" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="800" y="185">B8</text>
+    </g>
+
+    <!-- Row C -->
+    <g id="row-c">
+      <rect class="desk unknown" data-desk-id="C1" x="60"  y="260" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="100" y="285">C1</text>
+      <rect class="desk unknown" data-desk-id="C2" x="160" y="260" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="200" y="285">C2</text>
+      <rect class="desk unknown" data-desk-id="C3" x="260" y="260" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="300" y="285">C3</text>
+      <rect class="desk unknown" data-desk-id="C4" x="360" y="260" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="400" y="285">C4</text>
+      <rect class="desk unknown" data-desk-id="C5" x="460" y="260" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="500" y="285">C5</text>
+      <rect class="desk unknown" data-desk-id="C6" x="560" y="260" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="600" y="285">C6</text>
+      <rect class="desk unknown" data-desk-id="C7" x="660" y="260" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="700" y="285">C7</text>
+      <rect class="desk unknown" data-desk-id="C8" x="760" y="260" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="800" y="285">C8</text>
+    </g>
+
+    <!-- Row D -->
+    <g id="row-d">
+      <rect class="desk unknown" data-desk-id="D1" x="60"  y="360" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="100" y="385">D1</text>
+      <rect class="desk unknown" data-desk-id="D2" x="160" y="360" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="200" y="385">D2</text>
+      <rect class="desk unknown" data-desk-id="D3" x="260" y="360" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="300" y="385">D3</text>
+      <rect class="desk unknown" data-desk-id="D4" x="360" y="360" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="400" y="385">D4</text>
+      <rect class="desk unknown" data-desk-id="D5" x="460" y="360" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="500" y="385">D5</text>
+      <rect class="desk unknown" data-desk-id="D6" x="560" y="360" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="600" y="385">D6</text>
+      <rect class="desk unknown" data-desk-id="D7" x="660" y="360" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="700" y="385">D7</text>
+      <rect class="desk unknown" data-desk-id="D8" x="760" y="360" width="80" height="50" rx="6"/>
+      <text class="desk-label" x="800" y="385">D8</text>
+    </g>
+  </svg>
+
+  <script src="app.js"></script>
+</body>
+</html>

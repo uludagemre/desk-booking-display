@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Azure Functions local settings (contains secrets)
+api/local.settings.json
+
+# Terraform
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.backup
+infra/.terraform.lock.hcl
+infra/*.tfvars
+
+# Screenshots from scraper failures
+/tmp/*.png
+
+# OS
+.DS_Store

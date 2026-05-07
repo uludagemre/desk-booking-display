@@ -1,0 +1,9 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "<storage-connection-string>",
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "TABLE_CONNECTION_STRING": "<table-storage-connection-string>",
+    "SIGNALR_CONNECTION_STRING": "<signalr-connection-string>"
+  }
+}
